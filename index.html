@@ -23,8 +23,9 @@
   --body:"Inter",system-ui,-apple-system,Segoe UI,sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:var(--charcoal);font-family:var(--body);-webkit-font-smoothing:antialiased;line-height:1.6}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+@media(max-width:640px){html{scroll-padding-top:92px}}
+body{margin:0;padding:0;background:var(--cream);color:var(--charcoal);font-family:var(--body);-webkit-font-smoothing:antialiased;line-height:1.6}
 a{color:inherit}
 img{max-width:100%}
 .wrap{max-width:1120px;margin:0 auto;padding:0 32px}
@@ -47,15 +48,36 @@ img{max-width:100%}
 .frame.fr::before{transform:translate(10px,10px)}
 .frame img{position:relative;z-index:1}
 
-/* header */
-.topbar{background:var(--cream-2);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
-.topbar-in{max-width:1120px;margin:0 auto;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+/* header — sticky, flush with the top of the screen at all times */
+.topbar{background:var(--cream-2);border-bottom:1px solid var(--line);position:sticky;top:0;left:0;right:0;width:100%;margin:0;padding:0;z-index:20}
+.topbar-in{max-width:1120px;margin:0 auto;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;transition:padding .25s ease,gap .25s ease}
 @media(max-width:640px){.topbar-in{padding:14px 20px}}
-.brand{font-family:var(--head);font-size:1.05rem;font-weight:500;letter-spacing:0;color:var(--ink);line-height:1.3;font-optical-sizing:auto}
-.brand span{display:block;font-family:var(--body);font-weight:500;font-size:.78rem;color:var(--muted);letter-spacing:.04em}
+.brand{font-family:var(--head);font-size:1.05rem;font-weight:500;letter-spacing:0;color:var(--ink);line-height:1.3;font-optical-sizing:auto;transition:font-size .25s ease}
+.brand span{display:block;font-family:var(--body);font-weight:500;font-size:.78rem;color:var(--muted);letter-spacing:.04em;transition:font-size .25s ease}
 .topbar nav{display:flex;gap:4px;flex-wrap:wrap}
-.topbar nav a{text-decoration:none;font-size:.78rem;font-weight:600;letter-spacing:.02em;padding:8px 10px;color:var(--charcoal);border-radius:8px}
+.topbar nav a{text-decoration:none;font-size:.78rem;font-weight:600;letter-spacing:.02em;padding:8px 10px;color:var(--charcoal);border-radius:8px;transition:font-size .25s ease,padding .25s ease,background-color .15s ease,color .15s ease}
 .topbar nav a:hover{background:var(--olive-pale);color:var(--olive-dark)}
+/* compact header — takes over once the page is scrolled (see script at end of body) */
+.topbar.compact .topbar-in{padding-top:8px;padding-bottom:8px;row-gap:8px}
+.topbar.compact .brand{font-size:.95rem}
+.topbar.compact .brand span{font-size:.7rem}
+.topbar.compact nav a{font-size:.72rem;padding:5px 8px}
+@media(max-width:640px){
+  /* on mobile the compact header is a single small strip: tight brand row
+     above one row of nav links (the row itself scrolls sideways if needed,
+     the page never does) */
+  .topbar.compact .topbar-in{padding:6px 20px;row-gap:6px;column-gap:12px}
+  .topbar.compact .brand{font-size:.92rem}
+  .topbar.compact .brand span{font-size:.68rem}
+  .topbar.compact nav{flex-wrap:nowrap;width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+  .topbar.compact nav::-webkit-scrollbar{display:none}
+  .topbar.compact nav a{white-space:nowrap;font-size:.7rem;padding:4px 7px}
+}
+@media(prefers-reduced-motion:reduce){.topbar-in,.brand,.brand span,.topbar nav a{transition:none}}
+/* applied for one frame when a nav link is tapped: the header takes its
+   compact size instantly, before the browser works out where the anchor
+   jump lands, so the jump is calculated against the compact layout */
+.topbar.no-anim .topbar-in,.topbar.no-anim .brand,.topbar.no-anim .brand span,.topbar.no-anim nav a{transition:none}
 
 /* sections */
 section{padding:64px 0}
@@ -1031,5 +1053,42 @@ details.credits summary{cursor:pointer;letter-spacing:.14em;text-transform:upper
   </details>
 </footer>
 
+<script>
+(function () {
+  var bar = document.querySelector('.topbar');
+  if (!bar) return;
+  var ticking = false;
+  function update() {
+    ticking = false;
+    if (window.scrollY > 40) {
+      bar.classList.add('compact');
+    } else {
+      bar.classList.remove('compact');
+    }
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+  }, { passive: true });
+  /* Tapping a nav link: switch to the compact header instantly (no
+     transition) and force the compact layout before the browser computes
+     the anchor target. Otherwise the header shrinking mid-jump shifts
+     every section up and the sticky header lands on the section title. */
+  var links = bar.querySelectorAll('nav a[href^="#"]');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function () {
+      bar.classList.add('no-anim');
+      bar.classList.add('compact');
+      void bar.offsetHeight;
+      window.setTimeout(function () {
+        bar.classList.remove('no-anim');
+      }, 120);
+    });
+  }
+  update();
+})();
+</script>
 </body>
 </html>
