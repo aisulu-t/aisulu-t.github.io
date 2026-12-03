@@ -16,6 +16,7 @@
   --ink:#1C1C1E; --charcoal:#2E2E30; --muted:#6B675E;
   --olive:#6F7F52; --olive-dark:#4E5E38; --olive-soft:#E6EBD6; --olive-pale:#EFF2E3;
   --salmon:#E58E7A; --rust:#B64924; --rust-dark:#9A3D1E;
+  --tint-olive:#EFF2E3; --tint-salmon:#FAE9E0; --tint-gold:#F4EAD0;
   --line:#DDD8C6; --line-soft:#E8E3D3;
   --radius:14px;
   --head:"Newsreader",Georgia,"Times New Roman",serif;
@@ -58,7 +59,17 @@ img{max-width:100%}
 
 /* sections */
 section{padding:64px 0}
-section.alt{background:var(--cream-2);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+section.alt{border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+/* per-section tints — full-bleed bands, alternating so neighbours differ */
+#home{background:var(--cream)}
+#problems{background:var(--tint-olive)}
+#portfolio{background:var(--cream)}
+#skills{background:var(--tint-salmon)}
+#credentials{background:var(--tint-gold)}
+#projects{background:var(--tint-olive)}
+#learning{background:var(--cream)}
+#about{background:var(--tint-gold)}
+#social-impact{background:var(--tint-salmon)}
 .sec-head{margin-bottom:32px;max-width:720px}
 .sec-head h2{font-family:var(--head);font-weight:400;letter-spacing:-.01em;font-size:clamp(2rem,3.8vw,2.85rem);line-height:1.12;color:var(--ink);margin:10px 0 12px;font-optical-sizing:auto}
 .sec-head p{margin:0;color:var(--muted);font-size:1rem;line-height:1.65}
