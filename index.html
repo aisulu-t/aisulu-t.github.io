@@ -344,6 +344,18 @@ a.cred-verified:hover,a.cred-verified:focus-visible{text-decoration:underline;te
 .problems-photo{margin:0}
 .problems-photo img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
 .problems-photo figcaption{position:relative;z-index:1;font-size:.95rem;color:var(--charcoal);font-weight:500;margin-top:10px;margin-left:20px;line-height:1.6}
+/* problems — on small screens only the first 3 entries show, with a
+   show-all toggle below them; desktop always shows all 10, no button */
+.problems-toggle{display:none}
+@media(max-width:820px){
+  #problems .grid-2:not(.problems-open) .card:nth-child(n+4){display:none}
+  .problems-toggle{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:20px;appearance:none;font-family:var(--body);font-weight:600;font-size:.95rem;color:#fff;background:var(--olive-dark);border:1px solid var(--olive-dark);border-radius:999px;padding:13px 20px;min-height:48px;cursor:pointer}
+  .problems-toggle:hover{background:var(--olive);border-color:var(--olive)}
+  .problems-toggle:focus-visible{outline:2px solid var(--olive-dark);outline-offset:3px}
+  .problems-toggle svg{flex:0 0 auto;transition:transform .2s ease}
+  .problems-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+}
+@media(prefers-reduced-motion:reduce){.problems-toggle svg{transition:none}}
 .stage-photo{float:right;width:250px;margin:4px 0 20px 28px}
 .stage-photo img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
 .stage-photo figcaption{position:relative;z-index:1;font-size:.95rem;color:var(--charcoal);font-weight:500;margin-top:10px;margin-left:20px;line-height:1.6}
@@ -496,6 +508,10 @@ details.credits summary{cursor:pointer;letter-spacing:.14em;text-transform:upper
         <span class="metric">Enterprise churn 15% → 9%</span>
       </article>
     </div>
+    <button type="button" class="problems-toggle" id="problemsToggle" aria-expanded="false">
+      <span id="problemsToggleLabel">Show all 10</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
   </div>
 </section>
 
@@ -1136,6 +1152,22 @@ details.credits summary{cursor:pointer;letter-spacing:.14em;text-transform:upper
     });
   }
   update();
+})();
+</script>
+<script>
+(function () {
+  /* Problems section: on small screens the entries past the first 3 are
+     hidden by CSS until this toggle opens them (desktop never hides them
+     and never shows the button) */
+  var btn = document.getElementById('problemsToggle');
+  var grid = document.querySelector('#problems .grid-2');
+  if (!btn || !grid) return;
+  var label = document.getElementById('problemsToggleLabel');
+  btn.addEventListener('click', function () {
+    var open = grid.classList.toggle('problems-open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (label) label.textContent = open ? 'Show less' : 'Show all 10';
+  });
 })();
 </script>
 <script>
