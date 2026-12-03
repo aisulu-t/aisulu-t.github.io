@@ -455,6 +455,18 @@ figure.portrait img{position:relative;z-index:1;width:100%;height:auto;aspect-ra
 .contact-line{margin-top:40px;padding:22px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);text-align:center;font-size:.92rem;line-height:2}
 .contact-line a{font-weight:600;text-underline-offset:3px;color:var(--olive-dark)}
 
+/* back-to-top — circular button in the bottom-right corner; hidden at
+   the top of the page, appears after about one screen of scrolling, and
+   steps aside at the end of the page so it never covers the dinosaur
+   collage, the contact line or the footer (see script at end of body) */
+.back-top{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:40;width:48px;height:48px;border-radius:999px;border:1px solid var(--olive-dark);background:var(--olive-dark);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(28,28,30,.22);opacity:0;visibility:hidden;transform:translateY(8px);pointer-events:none;transition:opacity .25s ease,transform .25s ease,visibility .25s,background-color .15s ease,border-color .15s ease}
+.back-top.show{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.back-top:hover{background:var(--olive);border-color:var(--olive)}
+.back-top:focus-visible{outline:2px solid var(--olive-dark);outline-offset:3px}
+.back-top svg{display:block}
+@media(max-width:640px){.back-top{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:reduce){.back-top{transition:none}}
+
 /* footer + credits */
 .footerbar{background:var(--ink);color:#F5F1DE;margin-top:0}
 .footerbar-in{max-width:1120px;margin:0 auto;padding:28px 32px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
@@ -1205,6 +1217,10 @@ details.credits summary{cursor:pointer;letter-spacing:.14em;text-transform:upper
 </section>
 </main>
 
+<button type="button" class="back-top" id="backTop" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
 <div class="diagram-viewer" id="diagramViewer" aria-hidden="true">
   <div class="dv-backdrop" id="dvBackdrop"></div>
   <div class="dv-panel" role="dialog" aria-modal="true" aria-labelledby="dvTitle">
@@ -1600,6 +1616,46 @@ details.credits summary{cursor:pointer;letter-spacing:.14em;text-transform:upper
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (label) label.textContent = open ? 'Show less' : 'Show other credentials';
   });
+})();
+</script>
+<script>
+(function () {
+  /* Back to top: hidden at the top of the page; appears once the reader
+     has scrolled about one screen. At the end of the page it hides
+     whenever it would overlap the dinosaur collage, the contact line or
+     the footer, so it never covers text or the speech bubbles. */
+  var btn = document.getElementById('backTop');
+  if (!btn) return;
+  var blockers = document.querySelectorAll('.beyond-collage, .contact-line, .footerbar');
+  var ticking = false;
+  function overlaps() {
+    var b = btn.getBoundingClientRect();
+    for (var i = 0; i < blockers.length; i++) {
+      var r = blockers[i].getBoundingClientRect();
+      if (r.bottom > 0 && r.top < window.innerHeight &&
+          b.left < r.right && b.right > r.left &&
+          b.top < r.bottom && b.bottom > r.top) return true;
+    }
+    return false;
+  }
+  function update() {
+    ticking = false;
+    var show = window.scrollY > window.innerHeight * 0.9 && !overlaps();
+    btn.classList.toggle('show', show);
+  }
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  btn.addEventListener('click', function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+  update();
 })();
 </script>
 </body>
