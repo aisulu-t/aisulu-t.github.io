@@ -305,7 +305,7 @@ details.credits summary{cursor:pointer;letter-spacing:.14em;text-transform:upper
   <div class="topbar-in">
     <div class="brand">Aisulu Tustykbayeva <span>Senior TPM, Cloud &amp; AI Programs</span></div>
     <nav aria-label="Sections">
-      <a href="#portfolio">Home</a><a href="#problems">Problems I solve</a><a href="#whatido">Program portfolio</a><a href="#skills">Skills</a><a href="#projects">AI projects</a><a href="#learning">Learn AI with me</a><a href="#credentials">Credentials</a><a href="#about">About</a><a href="#social-impact">Social impact</a>
+      <a href="#portfolio">Home</a><a href="#problems">Problems I solve</a><a href="#whatido">Program portfolio</a><a href="#skills">Skills</a><a href="#credentials">Credentials</a><a href="#projects">AI projects</a><a href="#learning">Learn AI with me</a><a href="#about">About</a><a href="#social-impact">Social impact</a>
     </nav>
   </div>
 </header>
@@ -706,69 +706,6 @@ details.credits summary{cursor:pointer;letter-spacing:.14em;text-transform:upper
   </div>
 </section>
 
-<!-- PROJECTS -->
-<section id="projects" aria-label="Projects">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="label">Projects</span>
-      <h2>Hands-on AI projects</h2>
-    </div>
-    <article class="project">
-      <figure class="project-shot"><span class="frame olive fr"><img src="assets/project-kai-huggingface.png" alt="Kai model card on Hugging Face" width="2634" height="1384" /></span></figure>
-      <h3>Kai — Safe AI Tutor for Kids 3–8</h3>
-      <div class="tags"><span>Gemma 4 E2B</span><span>QLoRA Fine-Tune</span><span>FastAPI</span><span>Child Safety</span></div>
-      <p>A safe AI tutor for children 3–8, co-built with my wife. Two layers. Layer 1: a Gemma 4 E2B model fine-tuned with QLoRA on a 564-example dataset built for this project (age cohorts 3–4 / 5–6 / 7–8 with sentence-length caps, literal-mode and Spanish/Kazakh code-switching variants, 96 safety-refusal examples), exported as a 4-bit GGUF for low-cost tablets. Layer 2: a deployed FastAPI harness that runs Presidio PII scrubbing before inference, retrieval over a pre-vetted knowledge base, a pre-flight safety judge that checks every response before it streams, and Prometheus metrics for safety blocks and reading level.</p>
-      <p>In regulated AI, the harness and the evals are the product; the model is a component. Kai's safety rules live in a written constitution, enforced as deterministic acceptance criteria. It is the same pattern as review gates and confidentiality boundaries in legal AI.</p>
-      <p>Stack: Python, Unsloth / TRL, FastAPI, ChromaDB, Presidio, Prometheus · COPPA / EU AI Act research · Submitted to the Stanford Accelerator for Learning</p>
-      <p><a href="https://huggingface.co/aisulu-t/kai" target="_blank" rel="noopener">Model card →</a></p>
-    </article>
-    <article class="project">
-      <figure class="project-shot"><span class="frame salmon fl"><img src="assets/gpu-grafana-dashboard.png" alt="Fleet Health — Grafana dashboard from the project repo" width="1680" height="900" /></span><figcaption>Fleet Health dashboard from the repo, fed by the repo's own simulators.</figcaption></figure>
-      <h3>GPU fleet reliability classifier</h3>
-      <div class="tags"><span>Python</span><span>Slurm</span><span>Prometheus</span><span>Grafana</span></div>
-      <p>Slurm job failure classifier for a GPU cluster (simulated cluster). Catches node-level faults (dead GPUs, driver failures, thermal throttling) before they cause further job failures. Stops scheduling to affected nodes. Outputs P1-to-P4 SLA-tiered alerts, runbooks per failure class, and cost-attributed reports per node.</p>
-      <p>A dead node that keeps accepting jobs burns cluster hours and delays training runs. The right intervention is at the scheduler, not the postmortem. A fleet ops team uses the same framing to make decommission decisions.</p>
-      <p>Stack: Python, Slurm, Prometheus, Grafana · NVIDIA NCA-AIIO (earned Sep 2026)</p>
-      <p><a href="https://github.com/aisulu-t/Slurm_job_failure_classifier" target="_blank" rel="noopener">Code →</a></p>
-    </article>
-    <article class="project">
-      <figure class="project-shot"><span class="frame olive fl"><img src="assets/project-dspy-space.png" alt="DSPy Prompt Optimizer — the live app" width="2660" height="1450" /></span></figure>
-      <h3>DSPy Prompt Optimizer</h3>
-      <div class="tags"><span>Python</span><span>Streamlit</span><span>DSPy</span><span>LLM Eval</span></div>
-      <p>Interactive tool for structured LLM prompt optimization. Engineers routinely cargo-cult DSPy settings without understanding what GEPA/BayesOpt is actually optimizing or why the labeled dataset size matters. Built a 5-step walkthrough that enforces data minimums, parses plain English into typed Signatures, runs optimization with live progress, and shows before/after metric comparison.</p>
-      <p>GEPA requires a minimum labeled dataset before optimization produces meaningful results. Running without that gate produces confidently wrong output, the same failure class as building migration resolvers before completing the identity map. The gate is required, and it appears at step 2 of the walkthrough.</p>
-      <p>The structure mirrors wave-based migration planning: each phase has a defined entry condition, a transformation, and an exit criterion. It is the same gate-and-validate structure in a different domain.</p>
-      <p><a href="https://github.com/aisulu-t/dspy-prompt-optimizer" target="_blank" rel="noopener">Code →</a></p>
-    </article>
-  </div>
-</section>
-
-
-<!-- LEARNING -->
-<section class="alt" id="learning" aria-label="Learn AI with me">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="label">Learn AI with me</span>
-      <h2><span class="mark rust">Learn AI with me<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 26 3, 56 11, 98 5"/></svg></span></h2>
-    </div>
-    <article class="card guide-card">
-      <h3>A TPM's Guide to AI Evals</h3>
-      <p>A 22-page guide to running AI evals as a program: golden datasets, judges and calibration, release gates, and production sampling. Written from the books below and from building Kai, my AI tutor project.</p>
-      <a class="dl-btn" href="assets/tpm-guide-to-ai-evals.pdf" download>Download the guide (PDF)</a>
-      <a class="dl-btn" href="https://drive.google.com/drive/folders/1do2fytkFXHu5-roqTkcYKSzYHj_9O6sy" target="_blank" rel="noopener">TPM Guides — the full set, in reading order (Google Drive)</a>
-    </article>
-    <h3 class="books-head">The books behind it</h3>
-    <ul class="book-list">
-      <li><span class="bt">AI Engineering</span> — <span class="ba">Chip Huyen</span></li>
-      <li><span class="bt">Evals for AI Engineers</span> — <span class="ba">Shreya Shankar and Hamel Husain</span></li>
-      <li><span class="bt">AI Evals in Practice</span> — <span class="ba">A. Incau</span></li>
-      <li><span class="bt">Harness Patterns for Agentic AI</span> — <span class="ba">Huang and Huang</span></li>
-      <li><span class="bt">Practical LLM Evaluation</span> — <span class="ba">Ammar Mohanna, Indrajit Kar and Zonunfeli Ralte</span></li>
-      <li><span class="bt">The Technical Program Manager's Guide to Practical AI</span> — <span class="ba">Liana Gevorgyan et al.</span></li>
-    </ul>
-  </div>
-</section>
-
 <!-- CREDENTIALS -->
 <section id="credentials" aria-label="Credentials">
   <div class="wrap">
@@ -856,6 +793,69 @@ details.credits summary{cursor:pointer;letter-spacing:.14em;text-transform:upper
   </div>
 </section>
 
+<!-- PROJECTS -->
+<section id="projects" aria-label="Projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">Projects</span>
+      <h2>Hands-on AI projects</h2>
+    </div>
+    <article class="project">
+      <figure class="project-shot"><span class="frame olive fr"><img src="assets/project-kai-huggingface.png" alt="Kai model card on Hugging Face" width="2634" height="1384" /></span></figure>
+      <h3>Kai — Safe AI Tutor for Kids 3–8</h3>
+      <div class="tags"><span>Gemma 4 E2B</span><span>QLoRA Fine-Tune</span><span>FastAPI</span><span>Child Safety</span></div>
+      <p>A safe AI tutor for children 3–8, co-built with my wife. Two layers. Layer 1: a Gemma 4 E2B model fine-tuned with QLoRA on a 564-example dataset built for this project (age cohorts 3–4 / 5–6 / 7–8 with sentence-length caps, literal-mode and Spanish/Kazakh code-switching variants, 96 safety-refusal examples), exported as a 4-bit GGUF for low-cost tablets. Layer 2: a deployed FastAPI harness that runs Presidio PII scrubbing before inference, retrieval over a pre-vetted knowledge base, a pre-flight safety judge that checks every response before it streams, and Prometheus metrics for safety blocks and reading level.</p>
+      <p>In regulated AI, the harness and the evals are the product; the model is a component. Kai's safety rules live in a written constitution, enforced as deterministic acceptance criteria. It is the same pattern as review gates and confidentiality boundaries in legal AI.</p>
+      <p>Stack: Python, Unsloth / TRL, FastAPI, ChromaDB, Presidio, Prometheus · COPPA / EU AI Act research · Submitted to the Stanford Accelerator for Learning</p>
+      <p><a href="https://huggingface.co/aisulu-t/kai" target="_blank" rel="noopener">Model card →</a></p>
+    </article>
+    <article class="project">
+      <figure class="project-shot"><span class="frame salmon fl"><img src="assets/gpu-grafana-dashboard.png" alt="Fleet Health — Grafana dashboard from the project repo" width="1680" height="900" /></span><figcaption>Fleet Health dashboard from the repo, fed by the repo's own simulators.</figcaption></figure>
+      <h3>GPU fleet reliability classifier</h3>
+      <div class="tags"><span>Python</span><span>Slurm</span><span>Prometheus</span><span>Grafana</span></div>
+      <p>Slurm job failure classifier for a GPU cluster (simulated cluster). Catches node-level faults (dead GPUs, driver failures, thermal throttling) before they cause further job failures. Stops scheduling to affected nodes. Outputs P1-to-P4 SLA-tiered alerts, runbooks per failure class, and cost-attributed reports per node.</p>
+      <p>A dead node that keeps accepting jobs burns cluster hours and delays training runs. The right intervention is at the scheduler, not the postmortem. A fleet ops team uses the same framing to make decommission decisions.</p>
+      <p>Stack: Python, Slurm, Prometheus, Grafana · NVIDIA NCA-AIIO (earned Sep 2026)</p>
+      <p><a href="https://github.com/aisulu-t/Slurm_job_failure_classifier" target="_blank" rel="noopener">Code →</a></p>
+    </article>
+    <article class="project">
+      <figure class="project-shot"><span class="frame olive fl"><img src="assets/project-dspy-space.png" alt="DSPy Prompt Optimizer — the live app" width="2660" height="1450" /></span></figure>
+      <h3>DSPy Prompt Optimizer</h3>
+      <div class="tags"><span>Python</span><span>Streamlit</span><span>DSPy</span><span>LLM Eval</span></div>
+      <p>Interactive tool for structured LLM prompt optimization. Engineers routinely cargo-cult DSPy settings without understanding what GEPA/BayesOpt is actually optimizing or why the labeled dataset size matters. Built a 5-step walkthrough that enforces data minimums, parses plain English into typed Signatures, runs optimization with live progress, and shows before/after metric comparison.</p>
+      <p>GEPA requires a minimum labeled dataset before optimization produces meaningful results. Running without that gate produces confidently wrong output, the same failure class as building migration resolvers before completing the identity map. The gate is required, and it appears at step 2 of the walkthrough.</p>
+      <p>The structure mirrors wave-based migration planning: each phase has a defined entry condition, a transformation, and an exit criterion. It is the same gate-and-validate structure in a different domain.</p>
+      <p><a href="https://github.com/aisulu-t/dspy-prompt-optimizer" target="_blank" rel="noopener">Code →</a></p>
+    </article>
+  </div>
+</section>
+
+
+<!-- LEARNING -->
+<section class="alt" id="learning" aria-label="Learn AI with me">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">Learn AI with me</span>
+      <h2><span class="mark rust">Learn AI with me<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 26 3, 56 11, 98 5"/></svg></span></h2>
+    </div>
+    <article class="card guide-card">
+      <h3>A TPM's Guide to AI Evals</h3>
+      <p>A 22-page guide to running AI evals as a program: golden datasets, judges and calibration, release gates, and production sampling. Written from the books below and from building Kai, my AI tutor project.</p>
+      <a class="dl-btn" href="assets/tpm-guide-to-ai-evals.pdf" download>Download the guide (PDF)</a>
+      <a class="dl-btn" href="https://drive.google.com/drive/folders/1do2fytkFXHu5-roqTkcYKSzYHj_9O6sy" target="_blank" rel="noopener">TPM Guides — the full set, in reading order (Google Drive)</a>
+    </article>
+    <h3 class="books-head">The books behind it</h3>
+    <ul class="book-list">
+      <li><span class="bt">AI Engineering</span> — <span class="ba">Chip Huyen</span></li>
+      <li><span class="bt">Evals for AI Engineers</span> — <span class="ba">Shreya Shankar and Hamel Husain</span></li>
+      <li><span class="bt">AI Evals in Practice</span> — <span class="ba">A. Incau</span></li>
+      <li><span class="bt">Harness Patterns for Agentic AI</span> — <span class="ba">Huang and Huang</span></li>
+      <li><span class="bt">Practical LLM Evaluation</span> — <span class="ba">Ammar Mohanna, Indrajit Kar and Zonunfeli Ralte</span></li>
+      <li><span class="bt">The Technical Program Manager's Guide to Practical AI</span> — <span class="ba">Liana Gevorgyan et al.</span></li>
+    </ul>
+  </div>
+</section>
+
 <!-- ABOUT -->
 <section class="alt" id="about" aria-label="About">
   <div class="wrap">
@@ -929,7 +929,7 @@ details.credits summary{cursor:pointer;letter-spacing:.14em;text-transform:upper
     </div>
     <div class="lunches-block">
         <h4 class="beyond-head">Lunches for Healthcare workers</h4>
-        <p>I founded it in Astana in March 2020, during the COVID lockdown. I raised over 5,000,000 tenge and delivered more than 4,500 free lunches to healthcare workers, leading a team of 8 volunteers. I ran the delivery logistics through the lockdown, gave 8 media interviews, and organised a digital fundraising concert with well-known Kazakh performers.</p>
+        <p>I founded it in Astana in March 2020, during the COVID lockdown. From idea to the first delivery took under 72 hours. I raised over 5,000,000 Kazakhstani tenge (about $12,000 at the 2020 rate) and delivered more than 4,500 free lunches to healthcare workers, leading a team of 8 volunteers. I ran the delivery logistics through the lockdown, gave 8 media interviews, and organised a digital fundraising concert with well-known Kazakh performers.</p>
         <div class="beyond-photos">
           <figure>
             <img src="assets/lunches-medics-cart.jpg" alt="Medics with a cart of hot meals, Astana, 2020" width="768" height="768" />
