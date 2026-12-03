@@ -235,6 +235,20 @@ body.viewer-open{overflow:hidden}
 .skill-item:first-child{border-top:none;padding-top:6px}
 .skill-name{font-weight:600;font-size:.92rem;line-height:1.4;color:var(--ink)}
 .skill-proof{font-size:.78rem;line-height:1.55;color:var(--muted);margin-top:2px}
+/* skills accordion header — plain heading on desktop, tap target on mobile */
+.skill-toggle{appearance:none;background:none;border:none;padding:0;margin:0;font:inherit;color:inherit;letter-spacing:inherit;text-align:left;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:default}
+.skill-toggle:disabled{color:inherit;opacity:1}
+.skill-chevron{display:none}
+@media(max-width:820px){
+  .skill-toggle{cursor:pointer;min-height:44px}
+  .skill-toggle:hover{color:var(--olive-dark)}
+  .skill-toggle:focus-visible{outline:2px solid var(--olive-dark);outline-offset:3px;border-radius:4px}
+  .skill-chevron{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:28px;height:28px;border:1px solid var(--line);border-radius:999px;background:var(--cream);color:var(--olive-dark)}
+  .skill-chevron svg{display:block;transition:transform .2s ease}
+  .skill-cell.is-open .skill-chevron svg{transform:rotate(180deg)}
+  .skill-cell:not(.is-open) .skill-list{display:none}
+}
+@media(prefers-reduced-motion:reduce){.skill-chevron svg{transition:none}}
 
 /* credentials */
 .cred-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
@@ -752,14 +766,14 @@ details.credits summary{cursor:pointer;letter-spacing:.14em;text-transform:upper
       <p>Held at TPM depth: enough to drive the program forward, surface dependencies, and flag risks early.</p>
     </div>
     <div class="skills-grid">
-      <div class="skill-cell"><h3>AI</h3><div class="skill-list">
+      <div class="skill-cell is-open"><h3><button type="button" class="skill-toggle" aria-expanded="true"><span>AI</span><span class="skill-chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button></h3><div class="skill-list">
         <div class="skill-item"><div class="skill-name">LLM evals</div><div class="skill-proof">Proof: Kai, evals work · Algebras AI · Books: Evals for AI Engineers (Shankar &amp; Husain), AI Evals in Practice, Harness Patterns for Agentic AI</div></div>
         <div class="skill-item"><div class="skill-name">LoRA / QLoRA fine-tuning</div><div class="skill-proof">Proof: Kai, the safe AI tutor for kids, QLoRA fine-tune</div></div>
         <div class="skill-item"><div class="skill-name">RAG</div><div class="skill-proof">Proof: Kai, the safe AI tutor for kids, retrieval over a pre-vetted knowledge base</div></div>
         <div class="skill-item"><div class="skill-name">Guardrails</div><div class="skill-proof">Proof: Kai, the safe AI tutor for kids, safety harness</div></div>
         <div class="skill-item"><div class="skill-name">Cost/quality model routing</div></div>
       </div></div>
-      <div class="skill-cell"><h3>Cloud &amp; Platform</h3><div class="skill-list">
+      <div class="skill-cell"><h3><button type="button" class="skill-toggle" aria-expanded="false"><span>Cloud &amp; Platform</span><span class="skill-chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button></h3><div class="skill-list">
         <div class="skill-item"><div class="skill-name">Kubernetes</div><div class="skill-proof">Proof: PS Cloud Services program, 96% provisioning-time reduction</div></div>
         <div class="skill-item"><div class="skill-name">Helm</div><div class="skill-proof">Proof: PS Cloud Services program, 96% provisioning-time reduction</div></div>
         <div class="skill-item"><div class="skill-name">Terraform</div><div class="skill-proof">Proof: PS Cloud Services program, 96% provisioning-time reduction</div></div>
@@ -769,7 +783,7 @@ details.credits summary{cursor:pointer;letter-spacing:.14em;text-transform:upper
         <div class="skill-item"><div class="skill-name">GraphQL</div><div class="skill-proof">Proof: CRM migration behind a GraphQL (Apollo Federation) gateway, zero downtime</div></div>
         <div class="skill-item"><div class="skill-name">Kafka</div><div class="skill-proof">Proof: CRM migration behind a GraphQL gateway, Kafka change stream, zero downtime</div></div>
       </div></div>
-      <div class="skill-cell"><h3>Data &amp; Measurement</h3><div class="skill-list">
+      <div class="skill-cell"><h3><button type="button" class="skill-toggle" aria-expanded="false"><span>Data &amp; Measurement</span><span class="skill-chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button></h3><div class="skill-list">
         <div class="skill-item"><div class="skill-name">SQL</div><div class="skill-proof">Proof: Google Data Analytics courses (2022)</div></div>
         <div class="skill-item"><div class="skill-name">Python</div><div class="skill-proof">Proof: GPU fleet reliability classifier, Grafana fleet-health dashboards · Crash Course on Python (Google, 2020)</div></div>
         <div class="skill-item"><div class="skill-name">Prometheus</div><div class="skill-proof">Proof: GPU fleet reliability classifier, Grafana fleet-health dashboards</div></div>
@@ -777,7 +791,7 @@ details.credits summary{cursor:pointer;letter-spacing:.14em;text-transform:upper
         <div class="skill-item"><div class="skill-name">Metrics design</div><div class="skill-proof">Proof: Statistics for Data Science and Business Analysis (Udemy, 2023)</div></div>
         <div class="skill-item"><div class="skill-name">Demand forecasting</div><div class="skill-proof">Proof: Statistics for Data Science and Business Analysis (Udemy, 2023)</div></div>
       </div></div>
-      <div class="skill-cell"><h3>Program</h3><div class="skill-list">
+      <div class="skill-cell"><h3><button type="button" class="skill-toggle" aria-expanded="false"><span>Program</span><span class="skill-chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button></h3><div class="skill-list">
         <div class="skill-item"><div class="skill-name">Operating models</div><div class="skill-proof">Proof: PS Cloud Services program, 7 data centres, 8 teams</div></div>
         <div class="skill-item"><div class="skill-name">Readiness gates</div><div class="skill-proof">Proof: DSPy Prompt Optimizer, gate-and-validate walkthrough</div></div>
         <div class="skill-item"><div class="skill-name">RAID / RACI</div><div class="skill-proof">Proof: PMP, Project Management Institute, current through Nov 2029</div></div>
@@ -1168,6 +1182,45 @@ details.credits summary{cursor:pointer;letter-spacing:.14em;text-transform:upper
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (label) label.textContent = open ? 'Show less' : 'Show all 10';
   });
+})();
+</script>
+<script>
+(function () {
+  /* Skills section: on small screens (up to 820px) each category is an
+     accordion — AI starts open, the others closed, tapping a header
+     toggles its list. On larger screens the headers are inert (disabled)
+     and CSS shows every list, so there is no accordion behaviour. */
+  var cells = document.querySelectorAll('#skills .skill-cell');
+  if (!cells.length) return;
+  var mq = window.matchMedia('(max-width: 820px)');
+  function sync() {
+    var mobile = mq.matches;
+    for (var i = 0; i < cells.length; i++) {
+      var btn = cells[i].querySelector('.skill-toggle');
+      if (!btn) continue;
+      if (mobile) {
+        btn.disabled = false;
+        btn.setAttribute('aria-expanded', cells[i].classList.contains('is-open') ? 'true' : 'false');
+      } else {
+        btn.disabled = true;
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    }
+  }
+  for (var i = 0; i < cells.length; i++) {
+    (function (cell) {
+      var btn = cell.querySelector('.skill-toggle');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        if (!mq.matches) return;
+        var open = cell.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    })(cells[i]);
+  }
+  if (mq.addEventListener) mq.addEventListener('change', sync);
+  else if (mq.addListener) mq.addListener(sync);
+  sync();
 })();
 </script>
 <script>
