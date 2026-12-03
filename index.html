@@ -281,6 +281,19 @@ a.cred-verified:hover,a.cred-verified:focus-visible{text-decoration:underline;te
 @media(max-width:760px){.cred-courses ul{grid-template-columns:1fr}}
 .cred-courses li{border-top:1px solid var(--line-soft);padding:9px 0;font-size:.88rem;line-height:1.55;color:var(--charcoal)}
 .cred-courses li .yr{color:var(--muted)}
+/* course sub-lists in Courses & Specializations — on small screens each
+   list starts hidden behind its parent entry, with a show/hide toggle;
+   larger screens always show the lists in full, with no button */
+.cred-courses-toggle{display:none}
+@media(max-width:820px){
+  .cred-item:not(.courses-open) .cred-sublist{display:none}
+  .cred-courses-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 2px;appearance:none;font-family:var(--body);font-weight:600;font-size:.84rem;color:#fff;background:var(--olive-dark);border:1px solid var(--olive-dark);border-radius:999px;padding:9px 15px;min-height:44px;cursor:pointer}
+  .cred-courses-toggle:hover{background:var(--olive);border-color:var(--olive)}
+  .cred-courses-toggle:focus-visible{outline:2px solid var(--olive-dark);outline-offset:3px}
+  .cred-courses-toggle svg{flex:0 0 auto;transition:transform .2s ease}
+  .cred-courses-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+}
+@media(prefers-reduced-motion:reduce){.cred-courses-toggle svg{transition:none}}
 
 /* about */
 .about-cols{display:grid;grid-template-columns:1fr 260px;gap:44px;align-items:start}
@@ -871,7 +884,11 @@ details.credits summary{cursor:pointer;letter-spacing:.14em;text-transform:upper
           <p class="cred-name">Business Strategy Specialization</p>
           <p class="cred-detail">University of Virginia, Darden School of Business (via Coursera)</p>
           <p class="cred-meta">2024</p>
-          <ul style="list-style:none;margin:8px 0 2px;padding:0;font-size:.82rem;line-height:1.6;color:var(--muted)">
+          <button type="button" class="cred-courses-toggle" aria-expanded="false" aria-controls="bizStrategyCourses">
+            <span class="cred-courses-toggle-label">Show courses</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ul class="cred-sublist" id="bizStrategyCourses" style="list-style:none;margin:8px 0 2px;padding:0;font-size:.82rem;line-height:1.6;color:var(--muted)">
             <li>Foundations of Business Strategy</li>
             <li>Advanced Business Strategy</li>
             <li>Business Growth Strategy</li>
@@ -888,7 +905,11 @@ details.credits summary{cursor:pointer;letter-spacing:.14em;text-transform:upper
           <p class="cred-name">Google Data Analytics</p>
           <p class="cred-detail">Google (via Coursera)</p>
           <p class="cred-meta">2022 · Four of eight courses completed</p>
-          <ul style="list-style:none;margin:8px 0 2px;padding:0;font-size:.82rem;line-height:1.6;color:var(--muted)">
+          <button type="button" class="cred-courses-toggle" aria-expanded="false" aria-controls="googleDataCourses">
+            <span class="cred-courses-toggle-label">Show courses</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ul class="cred-sublist" id="googleDataCourses" style="list-style:none;margin:8px 0 2px;padding:0;font-size:.82rem;line-height:1.6;color:var(--muted)">
             <li>Foundations: Data, Data, Everywhere (2022)</li>
             <li>Ask Questions to Make Data-Driven Decisions (2022)</li>
             <li>Prepare Data for Exploration (2022)</li>
@@ -1224,6 +1245,32 @@ details.credits summary{cursor:pointer;letter-spacing:.14em;text-transform:upper
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (label) label.textContent = open ? 'Read less' : 'Read more';
   });
+})();
+</script>
+<script>
+(function () {
+  /* Courses & Specializations: on small screens each course sub-list is
+     hidden by CSS until its own toggle opens it (larger screens never
+     hide the lists and never show the buttons) */
+  var btns = document.querySelectorAll('.cred-courses-toggle');
+  if (!btns.length) return;
+  for (var i = 0; i < btns.length; i++) {
+    (function (btn) {
+      var item = btn.closest ? btn.closest('.cred-item') : null;
+      if (!item) {
+        var p = btn.parentNode;
+        while (p && !(p.classList && p.classList.contains('cred-item'))) p = p.parentNode;
+        item = p;
+      }
+      if (!item) return;
+      var label = btn.querySelector('.cred-courses-toggle-label');
+      btn.addEventListener('click', function () {
+        var open = item.classList.toggle('courses-open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (label) label.textContent = open ? 'Hide courses' : 'Show courses';
+      });
+    })(btns[i]);
+  }
 })();
 </script>
 <script>
