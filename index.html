@@ -99,7 +99,10 @@ section.alt{border-top:1px solid var(--line-soft);border-bottom:1px solid var(--
 #projects{background:var(--tint-olive)}
 #learning{background:var(--cream)}
 #about{background:var(--tint-gold)}
-#social-impact{background:var(--tint-salmon)}
+#social-impact{background:var(--tint-salmon);padding-bottom:0}
+@media(max-width:820px){#social-impact.mobile-collapsible:not(.section-open){padding-bottom:40px}}
+.page-closing{background:var(--tint-salmon);padding:0 0 64px}
+.page-closing .beyond-collage{margin-top:40px}
 .sec-head{margin-bottom:32px;max-width:720px}
 .sec-head h2{font-family:var(--head);font-weight:400;letter-spacing:-.01em;font-size:clamp(2.5rem,4.75vw,3.56rem);line-height:1.12;color:var(--ink);margin:10px 0 12px;font-optical-sizing:auto}
 .sec-head p{margin:0;color:var(--muted);font-size:1rem;line-height:1.65}
@@ -853,7 +856,7 @@ details.credits summary{cursor:pointer;letter-spacing:.14em;text-transform:upper
       <figcaption>Network topology of the Almaty data centers: redundant Juniper core, 2×100G interconnects. Redrawn in English from the PS Cloud Services sales kit, 2023. <span class="diagram-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/><path d="M10.5 7.5v6M7.5 10.5h6"/></svg>Tap to enlarge</span></figcaption>
     </figure>
     <figure class="graphql-fig" tabindex="0" role="button" aria-label="Enlarge diagram: GraphQL gateway architecture for the CRM migration" data-diagram-title="GraphQL gateway architecture" title="Tap to enlarge">
-      <img src="assets/graphql-diagram.png" alt="Architecture diagram of the CRM migration: GraphQL federation gateway over five subgraphs" width="900" height="540" />
+      <img src="assets/graphql-diagram.webp" alt="Architecture diagram of the CRM migration: GraphQL federation gateway over five subgraphs" width="900" height="540" />
       <figcaption>CRM migration architecture: a GraphQL (Apollo Federation) gateway over five systems, with a dual-write migration window. Zero downtime. <span class="diagram-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/><path d="M10.5 7.5v6M7.5 10.5h6"/></svg>Tap to enlarge</span></figcaption>
     </figure>
     </div>
@@ -1019,7 +1022,7 @@ details.credits summary{cursor:pointer;letter-spacing:.14em;text-transform:upper
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <article class="project">
-      <figure class="project-shot"><span class="frame olive fr"><img src="assets/project-kai-huggingface.png" alt="Kai model card on Hugging Face" width="2634" height="1384" /></span></figure>
+      <figure class="project-shot"><span class="frame olive fr"><img src="assets/project-kai-huggingface.webp" alt="Kai model card on Hugging Face" width="2000" height="1051" /></span></figure>
       <h3>Kai — Safe AI Tutor for Kids 3–8</h3>
       <div class="tags"><span>Gemma 4 E2B</span><span>QLoRA Fine-Tune</span><span>FastAPI</span><span>Child Safety</span></div>
       <p>A safe AI tutor for children 3–8, co-built with my wife. Two layers. Layer 1: a Gemma 4 E2B model fine-tuned with QLoRA on a 564-example dataset built for this project (age cohorts 3–4 / 5–6 / 7–8 with sentence-length caps, literal-mode and Spanish/Kazakh code-switching variants, 96 safety-refusal examples), exported as a 4-bit GGUF for low-cost tablets. Layer 2: a deployed FastAPI harness that runs Presidio PII scrubbing before inference, retrieval over a pre-vetted knowledge base, a pre-flight safety judge that checks every response before it streams, and Prometheus metrics for safety blocks and reading level.</p>
@@ -1028,7 +1031,7 @@ details.credits summary{cursor:pointer;letter-spacing:.14em;text-transform:upper
       <p><a href="https://huggingface.co/aisulu-t/kai" target="_blank" rel="noopener">Model card →</a></p>
     </article>
     <article class="project">
-      <figure class="project-shot"><span class="frame salmon fl"><img src="assets/gpu-grafana-dashboard.png" alt="Fleet Health — Grafana dashboard from the project repo" width="1680" height="900" /></span><figcaption>Fleet Health dashboard from the repo, fed by the repo's own simulators.</figcaption></figure>
+      <figure class="project-shot"><span class="frame salmon fl"><img src="assets/gpu-grafana-dashboard.webp" alt="Fleet Health — Grafana dashboard from the project repo" width="1680" height="900" /></span><figcaption>Fleet Health dashboard from the repo, fed by the repo's own simulators.</figcaption></figure>
       <h3>GPU fleet reliability classifier</h3>
       <div class="tags"><span>Python</span><span>Slurm</span><span>Prometheus</span><span>Grafana</span></div>
       <p>Slurm job failure classifier for a GPU cluster (simulated cluster). Catches node-level faults (dead GPUs, driver failures, thermal throttling) before they cause further job failures. Stops scheduling to affected nodes. Outputs P1-to-P4 SLA-tiered alerts, runbooks per failure class, and cost-attributed reports per node.</p>
@@ -1037,7 +1040,7 @@ details.credits summary{cursor:pointer;letter-spacing:.14em;text-transform:upper
       <p><a href="https://github.com/aisulu-t/Slurm_job_failure_classifier" target="_blank" rel="noopener">Code →</a></p>
     </article>
     <article class="project">
-      <figure class="project-shot"><span class="frame olive fl"><img src="assets/project-dspy-space.png" alt="DSPy Prompt Optimizer — the live app" width="2660" height="1450" /></span></figure>
+      <figure class="project-shot"><span class="frame olive fl"><img src="assets/project-dspy-space.webp" alt="DSPy Prompt Optimizer — the live app" width="2000" height="1090" /></span></figure>
       <h3>DSPy Prompt Optimizer</h3>
       <div class="tags"><span>Python</span><span>Streamlit</span><span>DSPy</span><span>LLM Eval</span></div>
       <p>Automated prompt optimizer. You bring a prompt and examples of good output. The tool rewrites the prompt, scores every version against the examples, and keeps the best one. The score is the proof: the new prompt is better, not just different. It also guards against model drift. When a model changes, you re-run the same check and see at once if the prompt still works. The same method runs in production systems to prevent model drift.</p>
@@ -1141,7 +1144,7 @@ details.credits summary{cursor:pointer;letter-spacing:.14em;text-transform:upper
           <img src="assets/portrait.jpg" alt="Portrait of Aisulu Tustykbayeva" width="1000" height="1138" />
         </figure>
         <div class="about-cut"><img src="assets/abstract-about.webp" alt="Abstract paper collage in olive, cream and rust tones" /></div>
-        <div class="about-cutout"><img src="assets/cutout-ballet.png" alt="Cut-out photo of Aisulu in a ballet pose, arms in a heart overhead, in front of Grace Cathedral, San Francisco, on a cut-paper collage backing" width="650" height="862" /></div>
+        <div class="about-cutout"><img src="assets/cutout-ballet.webp" alt="Cut-out photo of Aisulu in a ballet pose, arms in a heart overhead, in front of Grace Cathedral, San Francisco, on a cut-paper collage backing" width="650" height="862" /></div>
         <figure class="arnie-photo"><img src="assets/arnie.jpg" alt="Arnie, a white cat with one blue eye and one amber eye, lying on a bed" width="549" height="553" /><figcaption class="beyond-cap">I have a cat named Arnie.</figcaption></figure>
       </div>
     </div>
@@ -1227,7 +1230,13 @@ details.credits summary{cursor:pointer;letter-spacing:.14em;text-transform:upper
           </div>
           <p class="beyond-cap">Christmas photoshoot for my weighted blankets. I made the packaging really fancy, haha</p>
         </div>
-    <div class="beyond-collage"><img src="assets/cutout-dino.png" alt="Cut-out photo of Aisulu play-acting scared next to a stegosaurus statue, on a cut-paper collage backing" width="919" height="814" /><div class="dino-bubble bubble-dino">You made it to the end, impressive!</div><div class="dino-bubble bubble-her">Let's stay in touch!</div></div>
+  </div>
+</section>
+
+<!-- CLOSING — dinosaur collage and contact line, always visible -->
+<div class="page-closing">
+  <div class="wrap">
+    <div class="beyond-collage"><img src="assets/cutout-dino.webp" alt="Cut-out photo of Aisulu play-acting scared next to a stegosaurus statue, on a cut-paper collage backing" width="919" height="814" /><div class="dino-bubble bubble-dino">You made it to the end, impressive!</div><div class="dino-bubble bubble-her">Let's stay in touch!</div></div>
     <div class="contact-line">
       <a href="mailto:aisulu.tustykbayeva@gmail.com">aisulu.tustykbayeva@gmail.com</a> ·
       <a href="https://linkedin.com/in/aisulu-t" target="_blank" rel="noopener">linkedin.com/in/aisulu-t</a> ·
@@ -1236,7 +1245,7 @@ details.credits summary{cursor:pointer;letter-spacing:.14em;text-transform:upper
       <a href="https://drive.google.com/drive/folders/1Btj2QfFbDbI20stL4iuCZfSHR9kA3BPJ?usp=sharing" target="_blank" rel="noopener">Resume (PDF)</a>
     </div>
   </div>
-</section>
+</div>
 </main>
 
 <button type="button" class="back-top" id="backTop" aria-label="Back to top">
