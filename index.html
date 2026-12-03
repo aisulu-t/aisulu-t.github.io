@@ -278,9 +278,13 @@ a.cred-verified:hover,a.cred-verified:focus-visible{text-decoration:underline;te
 @media(max-width:640px){.stage-photo{float:none;width:min(250px,72%);margin:0 auto 22px}}
 .beyond-collage{margin:40px auto 6px;max-width:520px;position:relative}
 .beyond-collage img{display:block;width:100%;height:auto;padding:16px 20px}
-.dino-bubble{position:absolute;top:3%;left:2%;max-width:36%;background:var(--cream-2);color:var(--charcoal);border:1.5px solid var(--charcoal);border-radius:16px;padding:10px 13px;font-size:.86rem;font-weight:600;line-height:1.45;transform:rotate(-2deg);filter:drop-shadow(0 3px 4px rgba(28,28,30,.25))}
-.dino-bubble::after{content:"";position:absolute;left:26px;bottom:-15px;width:30px;height:16px;background:var(--cream-2);clip-path:polygon(12% 0,88% 0,6% 100%)}
-@media(max-width:640px){.dino-bubble{max-width:42%;font-size:.78rem;padding:8px 11px}}
+.dino-bubble{position:absolute;max-width:33%;background:var(--cream-2);color:var(--charcoal);border:1.5px solid var(--charcoal);border-radius:16px;padding:10px 13px;font-size:.86rem;font-weight:600;line-height:1.45;filter:drop-shadow(0 3px 4px rgba(28,28,30,.25))}
+.dino-bubble::after{content:"";position:absolute;bottom:-15px;width:30px;height:16px;background:var(--cream-2)}
+.bubble-her{top:3%;left:2%;transform:rotate(-2deg)}
+.bubble-her::after{left:26px;clip-path:polygon(12% 0,88% 0,6% 100%)}
+.bubble-dino{top:2%;right:2%;transform:rotate(2deg)}
+.bubble-dino::after{right:26px;clip-path:polygon(12% 0,88% 0,94% 100%)}
+@media(max-width:640px){.dino-bubble{max-width:44%;font-size:.78rem;padding:8px 11px}}
 .about-cutout{margin:22px 0 0}
 .about-cutout img{display:block;width:100%;height:auto;padding:10px 12px}
 figure.portrait{margin:0;position:relative}
@@ -308,14 +312,14 @@ details.credits summary{cursor:pointer;letter-spacing:.14em;text-transform:upper
   <div class="topbar-in">
     <div class="brand">Aisulu Tustykbayeva <span>Senior TPM, Cloud &amp; AI Programs</span></div>
     <nav aria-label="Sections">
-      <a href="#portfolio">Home</a><a href="#problems">Problems I solve</a><a href="#whatido">Program portfolio</a><a href="#skills">Skills</a><a href="#credentials">Credentials</a><a href="#projects">AI projects</a><a href="#learning">Learn AI with me</a><a href="#about">About</a><a href="#social-impact">Social impact</a>
+      <a href="#home">Home</a><a href="#problems">Problems I solve</a><a href="#portfolio">Program portfolio</a><a href="#skills">Skills</a><a href="#credentials">Credentials</a><a href="#projects">AI projects</a><a href="#learning">Learn AI with me</a><a href="#about">About</a><a href="#social-impact">Social impact</a>
     </nav>
   </div>
 </header>
 
 <main>
 <!-- HERO -->
-<section class="hero" id="portfolio" aria-label="Aisulu Tustykbayeva — Senior TPM, Cloud & AI Programs" style="padding-top:48px">
+<section class="hero" id="home" aria-label="Aisulu Tustykbayeva — Senior TPM, Cloud & AI Programs" style="padding-top:48px">
   <div class="wrap">
     <div class="hero-grid">
       <div>
@@ -430,7 +434,7 @@ details.credits summary{cursor:pointer;letter-spacing:.14em;text-transform:upper
 </section>
 
 <!-- PROGRAM PORTFOLIO -->
-<section id="whatido" aria-label="Program portfolio">
+<section id="portfolio" aria-label="Program portfolio">
   <div class="wrap">
     <div class="sec-head">
       <span class="label">Program portfolio</span>
@@ -987,7 +991,7 @@ details.credits summary{cursor:pointer;letter-spacing:.14em;text-transform:upper
           </div>
           <p class="beyond-cap">Christmas photoshoot for my weighted blankets. I made the packaging really fancy, haha</p>
         </div>
-    <div class="beyond-collage"><img src="assets/cutout-dino.png" alt="Cut-out photo of Aisulu play-acting scared next to a stegosaurus statue, on a cut-paper collage backing" width="919" height="814" /><div class="dino-bubble">You made it to the end! The dinosaur and I are impressed</div></div>
+    <div class="beyond-collage"><img src="assets/cutout-dino.png" alt="Cut-out photo of Aisulu play-acting scared next to a stegosaurus statue, on a cut-paper collage backing" width="919" height="814" /><div class="dino-bubble bubble-dino">You made it to the end, impressive!</div><div class="dino-bubble bubble-her">Let's stay in touch!</div></div>
     <div class="contact-line">
       <a href="mailto:aisulu.tustykbayeva@gmail.com">aisulu.tustykbayeva@gmail.com</a> ·
       <a href="https://linkedin.com/in/aisulu-t" target="_blank" rel="noopener">linkedin.com/in/aisulu-t</a> ·
