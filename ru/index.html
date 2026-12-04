@@ -24,6 +24,9 @@ img{max-width:100%;height:auto;display:block;border-radius:4px;margin:0 auto}
 figure img{width:min(520px,100%)}
 img.small{width:min(300px,80vw)}
 .band{border-radius:6px}
+.kz-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+.kz-grid figure{margin:0}
+.kz-grid img{width:100%;margin:0}
 .hero-img{margin:24px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin:20px 0}
 .card{background:var(--paper);border:1px solid #ddd2b8;padding:20px}
@@ -55,6 +58,7 @@ footer{margin-top:56px;padding-top:24px;border-top:2px solid var(--olive);text-a
  .hero-img{width:min(260px,78vw)}
  img.small{width:min(230px,72vw)}
  figure img{width:100%}
+ .kz-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -253,7 +257,12 @@ footer{margin-top:56px;padding-top:24px;border-top:2px solid var(--olive);text-a
 <li>Kaspi.kz — это приложение, в котором есть и банк, и платежи, и покупки. Им пользуется почти вся страна. Kaspi.kz стала первой казахстанской компанией, которая вышла на американскую биржу NASDAQ.</li>
 <li>Компания Freedom Holding строит в Казахстане собственный центр искусственного интеллекта за $2 млрд. Оборудование для него делает NVIDIA.</li>
 </ul>
-<p class="muted">На исходном сайте под этим списком есть фотографии. На них: Астана — шар «Нур Алем» и шатер «Хан Шатыр» ночью. И Алматы — город на фоне гор Заилийского Алатау и горное озеро недалеко от города.</p>
+<div class="kz-grid">
+<figure><img loading="lazy" src="https://aisulu-t.github.io/assets/astana-nur-alem.jpg" alt="Астана. Шар «Нур Алем» вечером, между изогнутыми башнями"><figcaption>Астана, столица. Шар «Нур Алем». Его построили для выставки Expo 2017. Сейчас там работает центр искусственного интеллекта Alem.ai.</figcaption></figure>
+<figure><img loading="lazy" src="https://aisulu-t.github.io/assets/astana-skyline-night.jpg" alt="Астана ночью. Впереди — освещённый шатер «Хан Шатыр»"><figcaption>Астана ночью. Впереди — большой шатер «Хан Шатыр».</figcaption></figure>
+<figure><img loading="lazy" src="https://aisulu-t.github.io/assets/almaty-mountains.jpg" alt="Алматы. За городом — снежные горы Заилийского Алатау"><figcaption>Алматы, самый большой город страны. За городом — снежные горы Заилийского Алатау.</figcaption></figure>
+<figure><img loading="lazy" src="https://aisulu-t.github.io/assets/almaty-lake.jpg" alt="Горное озеро в Алматинской области. Из воды торчат стволы деревьев"><figcaption>Горное озеро в Алматинской области. Из воды торчат стволы затопленного леса.</figcaption></figure>
+</div>
 
 <figure><img loading="lazy" class="small" src="https://aisulu-t.github.io/assets/arnie.jpg" alt="Арни — белый кот. Один глаз у него голубой, другой — янтарный. Кот лежит на кровати"><figcaption>У меня есть кот. Его зовут Арни.</figcaption></figure>
 <figure><img loading="lazy" class="small" src="https://aisulu-t.github.io/assets/cutout-dino.webp" alt="Айсулу в шутку изображает испуг рядом со статуей стегозавра"><figcaption>На фото: я рядом со статуей стегозавра.</figcaption></figure>
